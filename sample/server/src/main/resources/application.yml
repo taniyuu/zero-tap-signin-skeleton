@@ -1,0 +1,13 @@
+server:
+  port: 8080
+
+restore-key:
+  # RP ID = ドメイン。実機テスト時はassetlinks.jsonを配信する実ドメインに差し替える。
+  # ローカル確認だけならこのままで起動する（restore key作成は実ドメイン必須）
+  rp-id: example.com
+  rp-name: Zero Tap Sample
+  allowed-origins:
+    # android:apk-key-hash:<署名証明書SHA-256のbase64url（パディングなし）>
+    # デバッグ署名のフィンガープリント取得と変換手順はREADME参照
+    - android:apk-key-hash:REPLACE_WITH_BASE64URL_OF_SIGNING_CERT_SHA256
+  challenge-ttl-seconds: 300
