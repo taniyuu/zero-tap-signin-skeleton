@@ -1,0 +1,26 @@
+// android/app/build.gradle（Groovy）または build.gradle.kts（Kotlin DSL）への追加スニペット
+// Restore Credentialsは androidx.credentials 1.5.0 以降。
+// 公式ガイドは最新安定版の利用を推奨（ガイド記載時点では 1.7.0-alpha03 が例示）。
+// TODO: プロジェクトのKotlin/AGPバージョンと互換のある版を選ぶ
+
+// --- Groovy (build.gradle) ---
+// dependencies {
+//     implementation "androidx.credentials:credentials:1.5.0"
+//     implementation "androidx.credentials:credentials-play-services-auth:1.5.0"
+//     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1"
+// }
+
+// --- Kotlin DSL (build.gradle.kts) ---
+// dependencies {
+//     implementation("androidx.credentials:credentials:1.5.0")
+//     implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
+//     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+// }
+
+// あわせて確認:
+// - minSdk はそのままでよい（API 28未満の端末では実行時に失敗し、Dart側で通常ログインに落ちる）
+// - AndroidManifest.xml の android:allowBackup。
+//   true（既定）なら Tier 1（BackupAgent.onRestoreFinished でのバックグラウンド復元）も検討する。
+//   このたたき台は Tier 2（初回起動時のフォアグラウンド復元）のみ。
+//   生トークンを保存するファイルはバックアップ対象から除外すること
+//   （noBackupFilesDir に置く、または dataExtractionRules で exclude）。

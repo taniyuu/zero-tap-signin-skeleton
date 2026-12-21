@@ -1,0 +1,1 @@
+[{"relation":["delegate_permission/common.get_login_creds"],"target":{"namespace":"android_app","package_name":"com.example.app","sha256_cert_fingerprints":["TODO: 署名証明書のSHA-256フィンガープリント（コロン区切り大文字16進）"]}}]

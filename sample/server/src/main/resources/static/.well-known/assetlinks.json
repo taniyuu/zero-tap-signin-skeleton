@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.get_login_creds"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.example.zerotap",
+      "sha256_cert_fingerprints": [
+        "REPLACE:WITH:COLON:SEPARATED:SHA256:FINGERPRINT"
+      ]
+    }
+  }
+]

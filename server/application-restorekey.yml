@@ -1,0 +1,12 @@
+# application.yml に追記する想定のサンプル
+# TODO: ドメイン・originを自環境の値に置き換える
+
+restore-key:
+  rp-id: example.com          # TODO: RP ID（ドメイン）
+  rp-name: Example App        # TODO: 表示名
+  allowed-origins:
+    # TODO: android:apk-key-hash:<署名証明書SHA-256のbase64url（パディングなし）>
+    # フィンガープリント（コロン区切り16進）から変換する。assetlinks.jsonの値とは形式が違う点に注意。
+    # Playアプリ署名使用時はPlay側証明書、デバッグビルドはデバッグ証明書の値になる。
+    - android:apk-key-hash:TODO_BASE64URL_OF_SIGNING_CERT_SHA256
+  challenge-ttl-seconds: 300
