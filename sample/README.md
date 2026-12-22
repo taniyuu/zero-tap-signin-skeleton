@@ -33,6 +33,27 @@ zero-tap-sample/
 - サインアウト: 端末側 `clearCredentialState`（二重クリア）→ サーバーログアウト
 - API接続先は `--dart-define=API_BASE_URL=...`（既定 `http://10.0.2.2:8080`＝エミュレータ用）
 
+## clone直後にやること（Flutter側の不足ファイル補完）
+
+このリポジトリにはバイナリファイルが含まれていません。
+`sample/app/android/gradle/wrapper/gradle-wrapper.jar` と
+`sample/app/android/app/src/main/res/mipmap-*/ic_launcher.png` が無いため、
+cloneしたまま `flutter run` するとビルドで止まります。
+先に不足ファイルだけを再生成してください（既存ファイルは上書きされません）。
+
+```bash
+cd sample/app
+flutter create --platforms=android --project-name zero_tap_sample --org com.example .
+chmod +x android/gradlew   # macOS/Linuxのみ。実行権限が落ちている場合
+git status                 # 追加されたのが不足ファイルだけか確認する
+```
+
+- `--project-name` は `pubspec.yaml` の `name:` と合わせること
+  （フォルダ名 `app` と違うため、省略すると名前がずれる場合があります）
+- `--overwrite` は付けないこと。付けると `lib/main.dart` や
+  `AndroidManifest.xml` 等のサンプル実装がテンプレートで上書きされます
+- 再生成で `test/widget_test.dart` 等の不要ファイルが増えたら消して構いません
+
 ## サーバー起動とスモークテスト
 
 ```bash
